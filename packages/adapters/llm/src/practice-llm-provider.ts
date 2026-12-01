@@ -1,15 +1,16 @@
 import type { PracticeLlmProvider, PracticeVerdict, RetrievedPassage } from "@cursada/core";
 import { generateText, type LanguageModel } from "ai";
-import { createOllamaChatModel } from "./llm-provider.js";
+import { createChatModel } from "./llm-provider.js";
 
 export class AiSdkPracticeLlmProvider implements PracticeLlmProvider {
-  constructor(private readonly model: LanguageModel = createOllamaChatModel()) {}
+  constructor(private readonly model: LanguageModel = createChatModel()) {}
 
   async generatePracticeQuestion(input: { passages: RetrievedPassage[] }) {
     const context = formatPassages(input.passages);
 
     const result = await generateText({
       model: this.model,
+      maxRetries: 0,
       system:
         "Respondé en español. Tu tarea es escribir UNA sola pregunta de examen parcial que se pueda responder usando solo el material provisto. No inventes información fuera de esos pasajes. La pregunta debe ser clara y terminada con signo de interrogación.",
       prompt: `Material:\n${context}\n\nEscribí una sola pregunta de práctica.`,
@@ -27,6 +28,7 @@ export class AiSdkPracticeLlmProvider implements PracticeLlmProvider {
 
     const result = await generateText({
       model: this.model,
+      maxRetries: 0,
       system:
         "Respondé en español. Evaluá si la respuesta del estudiante es correcta según el material provisto. Tu respuesta debe ser exactamente una de estas dos frases, sin otra palabra antes ni después: «Está bien» o «Fallaste».",
       prompt: `Material:\n${context}\n\nPregunta: ${input.question}\nRespuesta del estudiante: ${input.answer}\n\nVeredicto:`,

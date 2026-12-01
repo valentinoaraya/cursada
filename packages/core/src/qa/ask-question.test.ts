@@ -10,7 +10,12 @@ const input = {
   question: "¿Qué es un sistema?",
 };
 
-type ScopedPassage = RetrievedPassage & { userId: string; materia: string; unidad?: string };
+type ScopedPassage = Omit<RetrievedPassage, "score"> & {
+  score?: number;
+  userId: string;
+  materia: string;
+  unidad?: string;
+};
 
 class FakeEmbeddings implements EmbeddingProvider {
   calls = 0;
@@ -38,7 +43,13 @@ class InMemoryMaterialSearch implements MaterialSearch {
             params.unidad === passage.unidad ||
             passage.unidad === undefined),
       )
-      .map(({ chunkId, filename, pagina, text }) => ({ chunkId, filename, pagina, text }));
+      .map(({ chunkId, filename, pagina, text, score }) => ({
+        chunkId,
+        filename,
+        pagina,
+        text,
+        score: score ?? 1,
+      }));
   }
 }
 
@@ -98,6 +109,28 @@ describe("AskQuestion", () => {
     expect(await readStream(result.stream)).toBe("Un sistema es un conjunto de elementos.");
     expect(result.citations).toEqual([{ filename: "apuntes.pdf", pagina: 2 }]);
     expect(llm.calls).toBe(1);
+  });
+
+  it("se abstiene si el mejor pasaje no llega al puntaje mínimo y no llama al modelo", async () => {
+    const embeddings = new FakeEmbeddings();
+    const search = new InMemoryMaterialSearch([
+      {
+        chunkId: "chunk-debil",
+        userId: "user-1",
+        materia: "analisis-de-sistemas",
+        filename: "apuntes.pdf",
+        pagina: 4,
+        text: "Un pasaje cercano que no responde la pregunta.",
+        score: 0.2,
+      },
+    ]);
+    const llm = new FakeLlm("inventado", [{ filename: "apuntes.pdf", pagina: 4 }]);
+    const ask = new AskQuestion(embeddings, search, llm, 0.5);
+
+    const result = await ask.execute(input);
+
+    expect(result).toEqual({ kind: "abstain", notice: "No está en tu material" });
+    expect(llm.calls).toBe(0);
   });
 
   it("avisa que no está en el material y no genera respuesta", async () => {

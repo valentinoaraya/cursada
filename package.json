@@ -8,13 +8,15 @@
   "workspaces": [
     "apps/*",
     "packages/*",
-    "packages/adapters/*"
+    "packages/adapters/*",
+    "evals"
   ],
   "scripts": {
     "dev:api": "npm run dev -w @cursada/api",
     "dev:web": "npm run dev -w @cursada/web",
     "test": "npm run test --workspaces --if-present",
     "test:bdd": "cucumber-js",
+    "eval": "npm run eval -w @cursada/evals",
     "typecheck": "npm run typecheck --workspaces --if-present && tsc --noEmit -p features/tsconfig.json"
   },
   "devDependencies": {

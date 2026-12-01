@@ -11,7 +11,12 @@ const baseInput = {
   unidad: "1",
 };
 
-type ScopedPassage = RetrievedPassage & { userId: string; materia: string; unidad: string };
+type ScopedPassage = Omit<RetrievedPassage, "score"> & {
+  score?: number;
+  userId: string;
+  materia: string;
+  unidad: string;
+};
 
 class FakeEmbeddings implements EmbeddingProvider {
   calls = 0;
@@ -39,7 +44,13 @@ class InMemoryMaterialSearch implements MaterialSearch {
           passage.materia === params.materia &&
           (params.unidad === undefined || passage.unidad === params.unidad),
       )
-      .map(({ chunkId, filename, pagina, text }) => ({ chunkId, filename, pagina, text }));
+      .map(({ chunkId, filename, pagina, text, score }) => ({
+        chunkId,
+        filename,
+        pagina,
+        text,
+        score: score ?? 1,
+      }));
   }
 }
 
