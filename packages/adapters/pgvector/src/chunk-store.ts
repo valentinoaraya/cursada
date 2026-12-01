@@ -137,22 +137,24 @@ export class PgVectorChunkStore implements ChunkStore {
         filename: string;
         pagina: number;
         text: string;
+        score: number;
       }[]
     >`
       SELECT
         c.id,
         d.filename,
         c.pagina,
-        c.text
+        c.text,
+        (
+          COALESCE(ts_rank(c.search_tsv, plainto_tsquery('spanish', ${input.question})), 0)
+          + (1 - (c.embedding <=> ${embeddingVector}::vector))
+        ) AS score
       FROM chunks c
       INNER JOIN documents d ON d.document_id = c.document_id
       WHERE c.user_id = ${input.userId}
         AND c.materia = ${input.materia}
         ${unidadClause}
-      ORDER BY (
-        COALESCE(ts_rank(c.search_tsv, plainto_tsquery('spanish', ${input.question})), 0)
-        + (1 - (c.embedding <=> ${embeddingVector}::vector))
-      ) DESC
+      ORDER BY score DESC
       LIMIT 8
     `;
 
@@ -161,6 +163,7 @@ export class PgVectorChunkStore implements ChunkStore {
       filename: row.filename,
       pagina: row.pagina,
       text: row.text,
+      score: Number(row.score),
     }));
   }
 

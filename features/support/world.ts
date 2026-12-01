@@ -27,8 +27,9 @@ import type {
 } from "@cursada/core";
 import type { Clock, IdGenerator } from "@cursada/core";
 
-type ScopedPassage = RetrievedPassage & { userId: string; materia: string; unidad?: string };
-type ScopedPracticePassage = RetrievedPassage & { userId: string; materia: string; unidad: string };
+type RankedPassage = Omit<RetrievedPassage, "score"> & { score?: number };
+type ScopedPassage = RankedPassage & { userId: string; materia: string; unidad?: string };
+type ScopedPracticePassage = RankedPassage & { userId: string; materia: string; unidad: string };
 
 export class FakeParser implements DocumentParser {
   calls = 0;
@@ -194,7 +195,13 @@ export class IngestWorld extends World {
               passage.materia === params.materia &&
               (params.unidad === undefined || passage.unidad === params.unidad),
           )
-          .map(({ chunkId, filename, pagina, text }) => ({ chunkId, filename, pagina, text }));
+          .map(({ chunkId, filename, pagina, text, score }) => ({
+            chunkId,
+            filename,
+            pagina,
+            text,
+            score: score ?? 1,
+          }));
       },
     };
     const llm: LlmProvider = {
@@ -221,7 +228,13 @@ export class IngestWorld extends World {
               passage.materia === params.materia &&
               (params.unidad === undefined || passage.unidad === params.unidad),
           )
-          .map(({ chunkId, filename, pagina, text }) => ({ chunkId, filename, pagina, text }));
+          .map(({ chunkId, filename, pagina, text, score }) => ({
+            chunkId,
+            filename,
+            pagina,
+            text,
+            score: score ?? 1,
+          }));
       },
     };
     const llm: PracticeLlmProvider = {
@@ -259,7 +272,13 @@ export class IngestWorld extends World {
               passage.materia === params.materia &&
               (params.unidad === undefined || passage.unidad === params.unidad),
           )
-          .map(({ chunkId, filename, pagina, text }) => ({ chunkId, filename, pagina, text }));
+          .map(({ chunkId, filename, pagina, text, score }) => ({
+            chunkId,
+            filename,
+            pagina,
+            text,
+            score: score ?? 1,
+          }));
       },
     };
     const llm: PracticeLlmProvider = {

@@ -16,7 +16,7 @@ No llevan spec. Se hacen con ODD. Completar la columna **Issue** con el número 
 |---|---|---|
 | TASK-001 — Sprint 0 (scaffolding, ADRs, CI) | [#1](https://github.com/valentinoaraya/cursada/issues/1) | Hecho (`eea9d06`) |
 | TASK-002 — Spec HU-001 y test rojo AC-001-01 | [#2](https://github.com/valentinoaraya/cursada/issues/2) | Hecho (`a683c8a`) |
-| TASK-003 — Golden set, evals y reranking | [#8](https://github.com/valentinoaraya/cursada/issues/8) | Pendiente (S3) |
+| TASK-003 — Golden set, evals y reranking | [#8](https://github.com/valentinoaraya/cursada/issues/8) | `npm run eval` usa `taller.pdf`: 12 páginas y 17 preguntas. `AskQuestion` se abstiene si el mejor pasaje no llega a 0.81. El chat sale de `CHAT_PROVIDER` (Ollama o Gemini Flash); los embeddings siguen en Ollama. `invernadero.pdf` queda como corte anterior. Falta el conjunto real, el reranker y el umbral en CI |
 | TASK-004 — Observabilidad con Langfuse | [#9](https://github.com/valentinoaraya/cursada/issues/9) | Pendiente (S3) |
 | TASK-005 — Deploy en el VPS con Nginx | [#10](https://github.com/valentinoaraya/cursada/issues/10) | Pendiente (S5) |
 | TASK-006 — README en inglés con evals y demo | [#11](https://github.com/valentinoaraya/cursada/issues/11) | Pendiente (S5) |

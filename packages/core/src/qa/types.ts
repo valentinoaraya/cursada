@@ -27,6 +27,7 @@ export type RetrievedPassage = {
   filename: string;
   pagina: number;
   text: string;
+  score: number;
 };
 
 export type GeneratePracticeQuestionInput = {

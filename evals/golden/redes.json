@@ -1,0 +1,121 @@
+[
+  {
+    "id": "niveles-ruido",
+    "materia": "redes",
+    "question": "¿Se puede aumentar sin límite la cantidad de niveles para subir la velocidad de transmisión?",
+    "anchor": "imposible identificar un nivel",
+    "expect": { "filename": "redes.pdf", "pagina": 8 }
+  },
+  {
+    "id": "baudios-binaria",
+    "materia": "redes",
+    "question": "¿A cuánto es igual la velocidad de modulación en el ejemplo binario de periodo 5 ms?",
+    "anchor": "Vm = 200 baudios",
+    "expect": { "filename": "redes.pdf", "pagina": 9 }
+  },
+  {
+    "id": "grupo-cuatro-bits",
+    "materia": "redes",
+    "question": "¿Qué nombre recibe el grupo de bits de una señal multinivel que no es un dibit ni un tribit?",
+    "anchor": "cuadribit",
+    "expect": { "filename": "redes.pdf", "pagina": 10 }
+  },
+  {
+    "id": "tiempo-ahorrado",
+    "materia": "redes",
+    "question": "¿Qué porcentaje de tiempo se ahorra si el índice de compresión es igual a 2?",
+    "anchor": "del 50%",
+    "expect": { "filename": "redes.pdf", "pagina": 11 }
+  },
+  {
+    "id": "nombre-transporte",
+    "materia": "redes",
+    "question": "¿Cómo se llama la unidad de información en la capa de transporte del modelo OSI?",
+    "anchor": "se denominan mensajes",
+    "expect": { "filename": "redes.pdf", "pagina": 23 }
+  },
+  {
+    "id": "capas-tcp",
+    "materia": "redes",
+    "question": "¿Cuántas capas tiene la arquitectura TCP/IP frente al modelo ISO/OSI?",
+    "anchor": "tiene 4 capas",
+    "expect": { "filename": "redes.pdf", "pagina": 26 }
+  },
+  {
+    "id": "bits-no-multiplo",
+    "materia": "redes",
+    "question": "¿Qué condición sobre la cantidad de bits dejan de exigir los protocolos que operan en dúplex completo?",
+    "anchor": "múltiplo de ocho",
+    "expect": { "filename": "redes.pdf", "pagina": 29 }
+  },
+  {
+    "id": "modos-paquetes",
+    "materia": "redes",
+    "question": "¿Qué dos modos de operación tiene la conmutación de paquetes?",
+    "anchor": "circuitos virtuales",
+    "expect": { "filename": "redes.pdf", "pagina": 31 }
+  },
+  {
+    "id": "vinculo-nodos",
+    "materia": "redes",
+    "question": "¿Cómo se llama el medio que une dos nodos de conmutación entre sí?",
+    "anchor": "vínculos troncales",
+    "expect": { "filename": "redes.pdf", "pagina": 36 }
+  },
+  {
+    "id": "topologias-basicas",
+    "materia": "redes",
+    "question": "¿Cuáles son las topologías básicas?",
+    "anchor": "barra (o bus)",
+    "expect": { "filename": "redes.pdf", "pagina": 37 }
+  },
+  {
+    "id": "tramo-cliente",
+    "materia": "redes",
+    "question": "¿Cómo se llama el tramo primario donde interviene el cliente en la red telefónica?",
+    "anchor": "Lazo de abonado",
+    "expect": { "filename": "redes.pdf", "pagina": 38 }
+  },
+  {
+    "id": "canal-usuario",
+    "materia": "redes",
+    "question": "¿Cómo se llama el canal de información de usuario en ISDN?",
+    "anchor": "Canal B",
+    "expect": { "filename": "redes.pdf", "pagina": 39 }
+  },
+  {
+    "id": "fuera-anio",
+    "materia": "redes",
+    "question": "¿En qué año se publicó este apunte de redes?",
+    "anchor": "publicó",
+    "expect": { "abstain": true }
+  },
+  {
+    "id": "fuera-km",
+    "materia": "redes",
+    "question": "¿Cuántos kilómetros mide el lazo de abonado en San Rafael?",
+    "anchor": "kilómetros",
+    "expect": { "abstain": true }
+  },
+  {
+    "id": "fuera-quimica",
+    "materia": "redes",
+    "question": "¿Cuál es la fórmula química del cobre del lazo de abonado?",
+    "anchor": "química",
+    "expect": { "abstain": true }
+  },
+  {
+    "id": "fuera-patente",
+    "materia": "redes",
+    "question": "¿Quién patentó el PCM-30?",
+    "anchor": "patentó",
+    "expect": { "abstain": true }
+  },
+  {
+    "id": "fuera-fabrica",
+    "materia": "redes",
+    "question": "¿Qué empresa fabricó el router del ejemplo entre Santiago y México?",
+    "anchor": "fabricó",
+    "expect": { "abstain": true }
+  }
+]

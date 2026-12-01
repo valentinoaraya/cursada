@@ -1,0 +1,92 @@
+[
+  {
+    "id": "humedad-sube",
+    "materia": "invernadero",
+    "question": "¿Por qué sube la humedad relativa en un invernadero cerrado?",
+    "expect": { "filename": "invernadero.pdf", "pagina": 1 }
+  },
+  {
+    "id": "techo-de-vidrio",
+    "materia": "invernadero",
+    "question": "¿Qué impide que el vapor salga del invernadero?",
+    "expect": { "filename": "invernadero.pdf", "pagina": 1 }
+  },
+  {
+    "id": "retiene-vapor",
+    "materia": "invernadero",
+    "question": "¿Qué retiene el vapor de agua en el invernadero cerrado?",
+    "expect": { "filename": "invernadero.pdf", "pagina": 1 }
+  },
+  {
+    "id": "que-es-goteo",
+    "materia": "invernadero",
+    "question": "¿Qué es el riego por goteo?",
+    "expect": { "filename": "invernadero.pdf", "pagina": 2 }
+  },
+  {
+    "id": "menos-agua",
+    "materia": "invernadero",
+    "question": "¿Por qué se usa el riego por goteo en vez del riego por inundación?",
+    "expect": { "filename": "invernadero.pdf", "pagina": 2 }
+  },
+  {
+    "id": "moja-la-raiz",
+    "materia": "invernadero",
+    "question": "¿Qué parte de la planta moja el riego por goteo?",
+    "expect": { "filename": "invernadero.pdf", "pagina": 2 }
+  },
+  {
+    "id": "que-es-ventilacion",
+    "materia": "invernadero",
+    "question": "¿Qué es la ventilación cruzada?",
+    "expect": { "filename": "invernadero.pdf", "pagina": 3 }
+  },
+  {
+    "id": "aire-nuevo",
+    "materia": "invernadero",
+    "question": "¿Por dónde entra el aire nuevo en la ventilación cruzada?",
+    "expect": { "filename": "invernadero.pdf", "pagina": 3 }
+  },
+  {
+    "id": "aire-caliente",
+    "materia": "invernadero",
+    "question": "¿Por dónde sale el aire caliente en la ventilación cruzada?",
+    "expect": { "filename": "invernadero.pdf", "pagina": 3 }
+  },
+  {
+    "id": "ventanas-opuestas",
+    "materia": "invernadero",
+    "question": "¿Qué abre la ventilación cruzada?",
+    "expect": { "filename": "invernadero.pdf", "pagina": 3 }
+  },
+  {
+    "id": "fuera-anio",
+    "materia": "invernadero",
+    "question": "¿En qué año se inventó el invernadero de cristal en Holanda?",
+    "expect": { "abstain": true }
+  },
+  {
+    "id": "fuera-litros",
+    "materia": "invernadero",
+    "question": "¿Cuántos litros por hora entrega el gotero modelo X?",
+    "expect": { "abstain": true }
+  },
+  {
+    "id": "fuera-cultivo",
+    "materia": "invernadero",
+    "question": "¿Qué cultivo rinde más en este invernadero, el tomate o la lechuga?",
+    "expect": { "abstain": true }
+  },
+  {
+    "id": "fuera-vidrio",
+    "materia": "invernadero",
+    "question": "¿Cuál es la fórmula química del vidrio del techo?",
+    "expect": { "abstain": true }
+  },
+  {
+    "id": "fuera-patente",
+    "materia": "invernadero",
+    "question": "¿Quién patentó la ventilación cruzada?",
+    "expect": { "abstain": true }
+  }
+]

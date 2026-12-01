@@ -1,0 +1,121 @@
+[
+  {
+    "id": "germina-lechuga",
+    "materia": "taller",
+    "question": "¿A qué temperatura germina la semilla de lechuga en el almácigo?",
+    "anchor": "18 grados",
+    "expect": { "filename": "taller.pdf", "pagina": 1 }
+  },
+  {
+    "id": "hojas-trasplante",
+    "materia": "taller",
+    "question": "¿Cuándo se lleva la planta del almácigo al bancal?",
+    "anchor": "4 hojas verdaderas",
+    "expect": { "filename": "taller.pdf", "pagina": 2 }
+  },
+  {
+    "id": "capa-compost",
+    "materia": "taller",
+    "question": "¿Qué espesor tiene la capa de arriba del bancal?",
+    "anchor": "5 centímetros de compost",
+    "expect": { "filename": "taller.pdf", "pagina": 3 }
+  },
+  {
+    "id": "riego-manana",
+    "materia": "taller",
+    "question": "¿Por qué el agua del bancal se da a la mañana?",
+    "anchor": "hongo del follaje",
+    "expect": { "filename": "taller.pdf", "pagina": 4 }
+  },
+  {
+    "id": "paja-maleza",
+    "materia": "taller",
+    "question": "¿Para qué se cubre el suelo del bancal después de mover la planta?",
+    "anchor": "frena la maleza",
+    "expect": { "filename": "taller.pdf", "pagina": 5 }
+  },
+  {
+    "id": "brotes-tomate",
+    "materia": "taller",
+    "question": "¿Qué se le saca al tomate indeterminado durante el verano?",
+    "anchor": "brotes de la axila",
+    "expect": { "filename": "taller.pdf", "pagina": 6 }
+  },
+  {
+    "id": "insecto-jabon",
+    "materia": "taller",
+    "question": "¿Con qué se limpia el insecto del brote tierno?",
+    "anchor": "agua jabonosa",
+    "expect": { "filename": "taller.pdf", "pagina": 7 }
+  },
+  {
+    "id": "polen-zapallo",
+    "materia": "taller",
+    "question": "¿Cómo se pasa el polen en el zapallo?",
+    "anchor": "flor macho a la flor hembra",
+    "expect": { "filename": "taller.pdf", "pagina": 8 }
+  },
+  {
+    "id": "cosecha-raiz",
+    "materia": "taller",
+    "question": "¿Cuándo se saca la raíz naranja del bancal?",
+    "anchor": "hombro asoma",
+    "expect": { "filename": "taller.pdf", "pagina": 9 }
+  },
+  {
+    "id": "guarda-poroto",
+    "materia": "taller",
+    "question": "¿Cómo se conserva la semilla de poroto para el año siguiente?",
+    "anchor": "frasco oscuro",
+    "expect": { "filename": "taller.pdf", "pagina": 10 }
+  },
+  {
+    "id": "rotacion",
+    "materia": "taller",
+    "question": "¿Qué conviene plantar en el bancal después de una planta que deja nitrógeno?",
+    "anchor": "no otra legumbre",
+    "expect": { "filename": "taller.pdf", "pagina": 11 }
+  },
+  {
+    "id": "seca-herramienta",
+    "materia": "taller",
+    "question": "¿Por qué hay que secar la herramienta de acero después de usarla?",
+    "anchor": "oxide el acero",
+    "expect": { "filename": "taller.pdf", "pagina": 12 }
+  },
+  {
+    "id": "fuera-anio",
+    "materia": "taller",
+    "question": "¿En qué año se domesticó la lechuga?",
+    "anchor": "domesticó",
+    "expect": { "abstain": true }
+  },
+  {
+    "id": "fuera-litros",
+    "materia": "taller",
+    "question": "¿Cuántos litros por hora entrega el aspersor del bancal?",
+    "anchor": "aspersor",
+    "expect": { "abstain": true }
+  },
+  {
+    "id": "fuera-cultivo",
+    "materia": "taller",
+    "question": "¿Qué rinde más en este bancal, el brócoli o la espinaca?",
+    "anchor": "brócoli",
+    "expect": { "abstain": true }
+  },
+  {
+    "id": "fuera-formula",
+    "materia": "taller",
+    "question": "¿Cuál es la fórmula química del compost?",
+    "anchor": "fórmula",
+    "expect": { "abstain": true }
+  },
+  {
+    "id": "fuera-patente",
+    "materia": "taller",
+    "question": "¿Quién patentó la herramienta de acero?",
+    "anchor": "patentó",
+    "expect": { "abstain": true }
+  }
+]

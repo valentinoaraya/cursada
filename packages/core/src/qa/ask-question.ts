@@ -4,11 +4,15 @@ import type { AskQuestionInput, AskQuestionResult, Citation, RetrievedPassage } 
 
 const abstentionNotice = "No está en tu material" as const;
 
+// Hybrid rank on taller.json: in-corpus best scores were 0.82 to 1.50, out-of-corpus 0.65 to 0.80.
+export const minimumEvidenceScore = 0.81;
+
 export class AskQuestion {
   constructor(
     private readonly embeddings: EmbeddingProvider,
     private readonly search: MaterialSearch,
     private readonly llm: LlmProvider,
+    private readonly minimumScore = minimumEvidenceScore,
   ) {}
 
   async execute(input: AskQuestionInput): Promise<AskQuestionResult> {
@@ -26,7 +30,7 @@ export class AskQuestion {
       questionEmbedding,
     });
 
-    if (passages.length === 0) {
+    if (!hasEnoughEvidence(passages, this.minimumScore)) {
       return { kind: "abstain", notice: abstentionNotice };
     }
 
@@ -41,6 +45,14 @@ export class AskQuestion {
       citations: filterCitations(citations, passages),
     };
   }
+}
+
+export function hasEnoughEvidence(passages: RetrievedPassage[], minimumScore: number): boolean {
+  if (passages.length === 0) {
+    return false;
+  }
+  const best = passages.reduce((max, passage) => Math.max(max, passage.score), Number.NEGATIVE_INFINITY);
+  return best >= minimumScore;
 }
 
 function filterCitations(
